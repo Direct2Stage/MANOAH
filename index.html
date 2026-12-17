@@ -99,26 +99,42 @@
     <!-- UI Overlay -->
     <div id="ui-root" class="ui-layer">
 
-        <!-- HOOFDMENU -->
-        <div id="screen-menu" class="interactive fixed inset-0 flex flex-col items-center justify-center p-4 bg-gradient-to-b from-sky-500/20 via-transparent to-slate-950/55">
-            <div class="text-center max-w-2xl w-full flex flex-col items-center">
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400 text-amber-950 font-bold text-sm sm:text-base shadow-lg border-2 border-amber-100 mb-3">
-                    <span>1 JANUARI</span>
-                    <span>•</span>
-                    <span>13:30 UUR</span>
-                    <span>•</span>
-                    <span>8 JAAR</span>
-                    <span>•</span>
-                    <span>FEESTJE!</span>
+        <!-- START POPUP MET MANOAH8.JPEG (10 SECONDEN OF KRUISJE) -->
+        <div id="screen-intro-popup" class="interactive fixed inset-0 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md z-50">
+            <div class="relative bg-gradient-to-b from-slate-800 to-slate-900 border-4 border-yellow-400 rounded-3xl p-5 sm:p-7 max-w-md w-full text-center shadow-2xl">
+                <button id="btn-close-intro" type="button" aria-label="Sluit popup en begin" class="game-btn absolute -top-3 -right-3 w-11 h-11 rounded-full bg-red-600 hover:bg-red-500 text-white font-bold text-xl border-2 border-yellow-300 flex items-center justify-center cursor-pointer">
+                    ✕
+                </button>
+                <div class="text-xs sm:text-sm font-bold uppercase tracking-wider text-yellow-300 mb-2">
+                    Welkom bij het feestje!
                 </div>
-                <h1 class="pirate-title text-4xl sm:text-6xl font-bold text-yellow-300 tracking-wide leading-tight mb-2">
-                    Manoah's 8e Verjaardag
+                <div class="w-full h-56 sm:h-64 rounded-2xl overflow-hidden border-2 border-white/25 bg-slate-950 mb-4 flex items-center justify-center">
+                    <img id="intro-manoah-img" src="Manoah8.jpeg" alt="Manoah 8 jaar" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/480x360/0f172a/facc15?text=Manoah+8+Jaar!';">
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mb-1">Manoah wordt 8 jaar!</h2>
+                <p class="text-white/85 text-sm sm:text-base mb-4">
+                    Klik op het kruisje om direct te starten of wacht <span id="intro-countdown" class="font-bold text-yellow-300">10</span> seconden.
+                </p>
+                <button id="btn-start-from-intro" type="button" class="game-btn w-full bg-gradient-to-b from-amber-400 to-amber-600 text-amber-950 font-bold py-3 px-5 rounded-2xl border-2 border-yellow-100 text-lg cursor-pointer">
+                    Start Avontuur!
+                </button>
+            </div>
+        </div>
+
+        <!-- HOOFDMENU -->
+        <div id="screen-menu" class="hidden interactive fixed inset-0 flex flex-col items-center justify-center p-4 bg-gradient-to-b from-sky-500/20 via-transparent to-slate-950/55">
+            <div class="text-center max-w-2xl w-full flex flex-col items-center">
+                <div class="inline-block bg-amber-400 text-amber-950 font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full border-2 border-yellow-100 shadow-lg mb-3">
+                    1 JANUARI • 13:30 UUR • 8 JAAR
+                </div>
+                <h1 class="pirate-title text-4xl sm:text-6xl font-bold text-yellow-300 tracking-wide mb-2">
+                    MANOAH'S 8E VERJAARDAG
                 </h1>
-                <p class="text-xl sm:text-3xl font-bold text-white drop-shadow-md mb-8">
-                    One Piece Avontuur!
+                <p class="text-white text-base sm:text-xl font-semibold drop-shadow mb-6">
+                    One Piece Avontuur! Kies je spel:
                 </p>
 
-                <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 w-full max-w-lg justify-center">
+                <div class="flex flex-col sm:flex-row gap-4 w-full max-w-xl">
                     <button id="btn-start-tkd" type="button" class="game-btn flex-1 bg-gradient-to-b from-red-500 to-red-700 hover:from-red-400 hover:to-red-600 text-white font-bold text-xl sm:text-2xl py-5 px-6 rounded-3xl border-4 border-yellow-300 flex items-center justify-center gap-3 cursor-pointer">
                         <span>🥋</span>
                         <span>Taekwondo Strijd</span>
@@ -130,7 +146,7 @@
                 </div>
 
                 <p class="mt-6 text-white/95 text-xs sm:text-sm bg-slate-900/55 px-4 py-2 rounded-full backdrop-blur-sm border border-white/20">
-                    Speel met toetsenbord of touch-knoppen • Kies je avontuur op het piratenschip!
+                    Speel met toetsenbord of touch-knoppen • Kies je avontuur!
                 </p>
             </div>
         </div>
@@ -787,32 +803,37 @@
         sail.position.set(0, 7.6, -6.2);
         shipGroup.add(sail);
 
+        // Zwarte One Piece Jolly Roger vlag met witte schedel en gekruiste botten
         const skullCanvas = document.createElement('canvas');
         skullCanvas.width = 256;
         skullCanvas.height = 256;
         const sctx = skullCanvas.getContext('2d');
-        sctx.fillStyle = '#fef9c3';
+        sctx.fillStyle = '#090d16';
         sctx.fillRect(0, 0, 256, 256);
         sctx.strokeStyle = '#ffffff';
         sctx.lineWidth = 22;
-        sctx.beginPath(); sctx.moveTo(50, 190); sctx.lineTo(206, 80); sctx.stroke();
-        sctx.beginPath(); sctx.moveTo(206, 190); sctx.lineTo(50, 80); sctx.stroke();
-        sctx.fillStyle = '#111827';
-        sctx.beginPath(); sctx.arc(128, 130, 56, 0, Math.PI * 2); sctx.fill();
+        sctx.lineCap = 'round';
+        sctx.beginPath(); sctx.moveTo(46, 194); sctx.lineTo(210, 76); sctx.stroke();
+        sctx.beginPath(); sctx.moveTo(210, 194); sctx.lineTo(46, 76); sctx.stroke();
         sctx.fillStyle = '#ffffff';
-        sctx.beginPath(); sctx.arc(128, 132, 48, 0, Math.PI * 2); sctx.fill();
-        sctx.fillStyle = '#111827';
-        sctx.beginPath(); sctx.arc(110, 132, 11, 0, Math.PI * 2); sctx.fill();
-        sctx.beginPath(); sctx.arc(146, 132, 11, 0, Math.PI * 2); sctx.fill();
+        sctx.beginPath(); sctx.arc(128, 128, 52, 0, Math.PI * 2); sctx.fill();
+        sctx.fillRect(104, 152, 48, 34);
+        sctx.fillStyle = '#090d16';
+        sctx.beginPath(); sctx.arc(108, 124, 12, 0, Math.PI * 2); sctx.fill();
+        sctx.beginPath(); sctx.arc(148, 124, 12, 0, Math.PI * 2); sctx.fill();
+        sctx.beginPath(); sctx.moveTo(128, 134); sctx.lineTo(121, 148); sctx.lineTo(135, 148); sctx.closePath(); sctx.fill();
+        sctx.strokeStyle = '#090d16';
+        sctx.lineWidth = 5;
+        sctx.beginPath(); sctx.moveTo(114, 174); sctx.lineTo(142, 174); sctx.stroke();
         sctx.fillStyle = '#facc15';
-        sctx.beginPath(); sctx.ellipse(128, 92, 68, 14, 0, 0, Math.PI * 2); sctx.fill();
-        sctx.beginPath(); sctx.arc(128, 90, 40, Math.PI, 0); sctx.fill();
+        sctx.beginPath(); sctx.ellipse(128, 86, 68, 13, -0.06, 0, Math.PI * 2); sctx.fill();
+        sctx.beginPath(); sctx.arc(128, 84, 38, Math.PI, 0); sctx.fill();
         sctx.fillStyle = '#dc2626';
-        sctx.fillRect(88, 78, 80, 11);
+        sctx.fillRect(88, 73, 80, 10);
 
         const skullTex = new THREE.CanvasTexture(skullCanvas);
         const emblem = new THREE.Mesh(
-            new THREE.PlaneGeometry(3.6, 3.6),
+            new THREE.PlaneGeometry(3.8, 3.8),
             new THREE.MeshBasicMaterial({ map: skullTex })
         );
         emblem.position.set(0, 7.6, -6.1);
@@ -1715,7 +1736,46 @@
     // =========================================================================
     // EVENTS & BEDIENING (DESKTOP + MOBIEL TOUCH)
     // =========================================================================
+    let introTimerInterval = null;
+    let introAutoCloseTimeout = null;
+
+    function dismissIntroPopup() {
+        if (introTimerInterval) {
+            clearInterval(introTimerInterval);
+            introTimerInterval = null;
+        }
+        if (introAutoCloseTimeout) {
+            clearTimeout(introAutoCloseTimeout);
+            introAutoCloseTimeout = null;
+        }
+        const popup = document.getElementById('screen-intro-popup');
+        if (popup) popup.classList.add('hidden');
+        const menu = document.getElementById('screen-menu');
+        if (menu && gameState === 'MENU') menu.classList.remove('hidden');
+    }
+
+    function startIntroCountdown() {
+        let secondsLeft = 10;
+        const countEl = document.getElementById('intro-countdown');
+        if (countEl) countEl.textContent = String(secondsLeft);
+
+        introTimerInterval = setInterval(() => {
+            secondsLeft -= 1;
+            if (countEl) countEl.textContent = String(Math.max(0, secondsLeft));
+            if (secondsLeft <= 0) {
+                dismissIntroPopup();
+            }
+        }, 1000);
+
+        introAutoCloseTimeout = setTimeout(() => {
+            dismissIntroPopup();
+        }, 10000);
+    }
+
     function bindEvents() {
+        document.getElementById('btn-close-intro').addEventListener('click', dismissIntroPopup);
+        document.getElementById('btn-start-from-intro').addEventListener('click', dismissIntroPopup);
+
         document.getElementById('btn-start-tkd').addEventListener('click', startTaekwondo);
         document.getElementById('btn-start-guitar').addEventListener('click', startGuitar);
         document.getElementById('btn-tkd-back').addEventListener('click', returnToMenu);
@@ -1778,6 +1838,7 @@
     window.onload = function () {
         initScene();
         bindEvents();
+        startIntroCountdown();
         animate();
     };
     </script>
